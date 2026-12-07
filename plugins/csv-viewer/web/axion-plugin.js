@@ -2,16 +2,28 @@
 // into a plugin's web/ folder and load it with a classic <script> tag (a
 // sandboxed page has an opaque origin, so module scripts would need CORS).
 //
-//   Axion.onOpen(({ file, bytes, text, theme }) => { ... });
+//   Axion.onOpen(({ file, bytes, text, theme, editable }) => { ... });
 //   Axion.fail("Could not read this file.");
 //
 // `file` is { name, type, size }; `bytes` a Uint8Array; `text()` decodes
 // it as UTF-8. `theme` is { scheme: "light" | "dark", tokens } with the
 // app's CSS custom properties, which `Axion.applyTheme` sets on this page.
+//
+// Editing, for a previewer with `edits = true`, when `editable` is true
+// (the user may change the file):
+//
+//   Axion.changed(true);                  // unsaved changes: enables the app's Save
+//   Axion.onSaveRequest(() => bytesOrText); // the app's Save button was pressed
+//   Axion.save(bytesOrText).then(...);    // save now, e.g. on Ctrl+S
+//
+// The app encrypts and uploads what it gets as a new version of the file,
+// and resolves `save` (or rejects it with the reason) when that is done.
 (function () {
   "use strict";
   var handler = null;
   var pending = null;
+  var saveRequest = null;
+  var saving = null;
 
   function post(message) {
     message.axion = 1;
@@ -34,6 +46,7 @@
       file: message.file,
       bytes: bytes,
       theme: message.theme,
+      editable: message.editable === true,
       text: function () { return new TextDecoder("utf-8").decode(bytes); },
     };
     applyTheme(message.theme);
@@ -43,6 +56,32 @@
     } catch (error) {
       fail(error);
     }
+  }
+
+  function encode(content) {
+    if (typeof content === "string") return new TextEncoder().encode(content).buffer;
+    if (content instanceof ArrayBuffer) return content;
+    if (ArrayBuffer.isView(content)) {
+      return content.buffer.slice(content.byteOffset, content.byteOffset + content.byteLength);
+    }
+    throw new TypeError("Save takes a string, an ArrayBuffer or a typed array.");
+  }
+
+  function save(content) {
+    if (saving) return saving.promise;
+    var data = encode(content);
+    var settle = {};
+    settle.promise = new Promise(function (resolve, reject) { settle.resolve = resolve; settle.reject = reject; });
+    saving = settle;
+    parent.postMessage({ axion: 1, type: "save", data: data }, "*", [data]);
+    return settle.promise;
+  }
+
+  function settled(error) {
+    var current = saving;
+    saving = null;
+    if (!current) return;
+    if (error) current.reject(new Error(error)); else current.resolve();
   }
 
   function fail(error) {
@@ -55,6 +94,13 @@
       if (handler) deliver(event.data); else pending = event.data;
     } else if (event.data.type === "theme") {
       applyTheme(event.data.theme);
+    } else if (event.data.type === "save-request" && saveRequest) {
+      var content = saveRequest();
+      if (content != null) save(content).catch(function () {});
+    } else if (event.data.type === "saved") {
+      settled(null);
+    } else if (event.data.type === "save-failed") {
+      settled(String(event.data.message || "Could not save."));
     }
   });
 
@@ -65,6 +111,9 @@
     },
     fail: fail,
     applyTheme: applyTheme,
+    changed: function (dirty) { post({ type: "changed", dirty: dirty !== false }); },
+    onSaveRequest: function (callback) { saveRequest = callback; },
+    save: save,
   };
 
   post({ type: "ready" });

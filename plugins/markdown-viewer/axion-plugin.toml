@@ -1,8 +1,8 @@
 id = "markdown-viewer"
-version = "0.1.0"
+version = "0.2.0"
 api = 1
-name = "Markdown viewer"
-description = "Shows Markdown files formatted, with headings, lists, tables and code, and their source on request."
+name = "Markdown"
+description = "Shows Markdown files formatted, with headings, lists, tables and code. Edit them beside a live preview and save a new version."
 license = "MIT"
 
 [web]
@@ -11,3 +11,4 @@ entry = "web/index.html"
 [[web.previewers]]
 mime = ["text/markdown", "text/x-markdown"]
 extensions = ["md", "markdown", "mdown", "mkd"]
+edits = true

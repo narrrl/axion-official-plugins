@@ -4,7 +4,7 @@
     {
       "manifest": {
         "id": "csv-viewer",
-        "version": "0.1.0",
+        "version": "0.1.1",
         "api": 1,
         "name": "Table viewer",
         "description": "Shows CSV and TSV files as a table you can sort and search.",
@@ -28,17 +28,17 @@
           "themes": []
         }
       },
-      "file": "csv-viewer-0.1.0.tar.gz",
-      "sha256": "db1681d62a5ab1def4cef02bfb3f83a0bed3914a610f59cd3643c9595ad1647e",
-      "size": 4595
+      "file": "csv-viewer-0.1.1.tar.gz",
+      "sha256": "fb1c4295e140665e54b1af5e9b6034bf959adec24ca1df1896a9e8574b56bcc9",
+      "size": 5254
     },
     {
       "manifest": {
         "id": "markdown-viewer",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "api": 1,
-        "name": "Markdown viewer",
-        "description": "Shows Markdown files formatted, with headings, lists, tables and code, and their source on request.",
+        "name": "Markdown",
+        "description": "Shows Markdown files formatted, with headings, lists, tables and code. Edit them beside a live preview and save a new version.",
         "license": "MIT",
         "permissions": [],
         "web": {
@@ -54,15 +54,16 @@
                 "markdown",
                 "mdown",
                 "mkd"
-              ]
+              ],
+              "edits": true
             }
           ],
           "themes": []
         }
       },
-      "file": "markdown-viewer-0.1.0.tar.gz",
-      "sha256": "e16b62124b7ec326efcd85654ef688693d990aefaf996ddb1c59700785f25872",
-      "size": 6655
+      "file": "markdown-viewer-0.2.0.tar.gz",
+      "sha256": "29eede85c7faae6d22dd5687ae503d0e9a0edf9c7eb5ddefc3ca5e7a048a53e6",
+      "size": 8292
     },
     {
       "manifest": {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Markdown viewer</title>
+  <title>Markdown</title>
   <link rel="stylesheet" href="plugin.css">
   <link rel="stylesheet" href="viewer.css">
   <script src="axion-plugin.js"></script>
@@ -12,10 +12,17 @@
 </head>
 <body>
   <div class="toolbar" hidden>
+    <div class="modes" role="group" aria-label="Show">
+      <button type="button" data-mode="view" aria-pressed="true">View</button>
+      <button type="button" data-mode="edit" aria-pressed="false">Source</button>
+    </div>
     <span id="outline"></span>
     <span class="spacer"></span>
-    <button type="button" id="source" aria-pressed="false">Source</button>
+    <span id="state" role="status"></span>
   </div>
-  <main id="document" class="markdown"></main>
+  <div id="workspace">
+    <textarea id="editor" spellcheck="true" aria-label="Markdown source" hidden></textarea>
+    <main id="document" class="markdown"></main>
+  </div>
 </body>
 </html>

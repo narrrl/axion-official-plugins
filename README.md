@@ -14,7 +14,7 @@ Users can turn each plugin off, and pick a theme, in Settings → Plugins.
 
 | Plugin | What it does |
 |---|---|
-| `markdown-viewer` | Shows `.md` files formatted, with a source view |
+| `markdown-viewer` | Shows `.md` files formatted; edit them beside a live preview and save a new version |
 | `csv-viewer` | Shows `.csv` and `.tsv` files as a table you can sort and filter |
 | `nord-theme` | The Nord colour palette, light and dark |
 
@@ -31,6 +31,20 @@ The protocol (see `sdk/axion-plugin.js`):
 1. The page loads `axion-plugin.js`, which posts `{axion: 1, type: "ready"}`.
 2. The app answers once with `{axion: 1, type: "open", file: {name, type, size}, data: ArrayBuffer, theme}`.
 3. The page may post `{axion: 1, type: "error", message}` if it cannot show the file.
+
+Editing, for a previewer with `edits = true` in the manifest. The app sets
+`editable: true` in `open` when the user may change the file:
+
+4. The page posts `{axion: 1, type: "changed", dirty}`; the app enables
+   its Save button and asks before closing over unsaved changes.
+5. The app's Save button posts `{axion: 1, type: "save-request"}`.
+6. The page posts `{axion: 1, type: "save", data: ArrayBuffer}` (on a
+   save request or on its own, e.g. Ctrl+S). The app encrypts and uploads
+   it as a new version and answers `{axion: 1, type: "saved"}` or
+   `{axion: 1, type: "save-failed", message}`.
+
+`Axion.changed`, `Axion.onSaveRequest` and `Axion.save` wrap these steps.
+Earlier versions stay in the file's version history.
 
 `theme` carries the app's colours (`--bg`, `--text`, `--primary`, …) and
 whether it is light or dark; `Axion.applyTheme` sets them on the page.
@@ -53,7 +67,7 @@ dist/                            the published repository
 
 ```sh
 psh plugin pack plugins/markdown-viewer --out /tmp
-psh plugin install --file /tmp/markdown-viewer-0.1.0.tar.gz
+psh plugin install --file /tmp/markdown-viewer-0.2.0.tar.gz
 ```
 
 `--file` skips the signature check, so use it only for your own packages.
