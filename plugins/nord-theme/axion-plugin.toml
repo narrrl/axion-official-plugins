@@ -1,0 +1,10 @@
+id = "nord-theme"
+version = "0.1.0"
+api = 1
+name = "Nord colours"
+description = "The arctic Nord palette for Axion, light and dark."
+license = "MIT"
+
+[[web.themes]]
+name = "Nord"
+css = "web/nord.css"

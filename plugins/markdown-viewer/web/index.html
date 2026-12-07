@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Markdown viewer</title>
+  <link rel="stylesheet" href="plugin.css">
+  <link rel="stylesheet" href="viewer.css">
+  <script src="axion-plugin.js"></script>
+  <script src="markdown.js"></script>
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+  <div class="toolbar" hidden>
+    <span id="outline"></span>
+    <span class="spacer"></span>
+    <button type="button" id="source" aria-pressed="false">Source</button>
+  </div>
+  <main id="document" class="markdown"></main>
+</body>
+</html>

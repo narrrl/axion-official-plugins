@@ -1,0 +1,3 @@
+*.key
+# Published packages, despite a global ignore of archives.
+!dist/*.tar.gz

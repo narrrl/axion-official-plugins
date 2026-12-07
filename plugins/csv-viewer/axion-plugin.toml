@@ -1,0 +1,13 @@
+id = "csv-viewer"
+version = "0.1.0"
+api = 1
+name = "Table viewer"
+description = "Shows CSV and TSV files as a table you can sort and search."
+license = "MIT"
+
+[web]
+entry = "web/index.html"
+
+[[web.previewers]]
+mime = ["text/csv", "text/tab-separated-values"]
+extensions = ["csv", "tsv", "tab"]

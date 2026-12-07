@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Table viewer</title>
+  <link rel="stylesheet" href="plugin.css">
+  <link rel="stylesheet" href="viewer.css">
+  <script src="axion-plugin.js"></script>
+  <script src="csv.js"></script>
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+  <div class="toolbar" hidden>
+    <span id="summary"></span>
+    <span class="spacer"></span>
+    <input type="search" id="filter" placeholder="Filter rows" aria-label="Filter rows">
+    <button type="button" id="header" aria-pressed="true">First row is a header</button>
+  </div>
+  <div id="table" class="grid"></div>
+</body>
+</html>

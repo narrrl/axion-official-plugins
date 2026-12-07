@@ -1,0 +1,13 @@
+id = "markdown-viewer"
+version = "0.1.0"
+api = 1
+name = "Markdown viewer"
+description = "Shows Markdown files formatted, with headings, lists, tables and code, and their source on request."
+license = "MIT"
+
+[web]
+entry = "web/index.html"
+
+[[web.previewers]]
+mime = ["text/markdown", "text/x-markdown"]
+extensions = ["md", "markdown", "mdown", "mkd"]

@@ -1,0 +1,40 @@
+/* Nord (nordtheme.com), mapped onto Axion's tokens. Themes may
+   only set custom properties: the server refuses anything that loads
+   other files. */
+:root {
+  --bg: light-dark(#e5e9f0, #242933);
+  --surface: light-dark(#eceff4, #2e3440);
+  --surface-raised: light-dark(#f4f6f9, #3b4252);
+  --surface-sunken: light-dark(#d8dee9, #262b35);
+  --surface-hover: light-dark(#e1e6ee, #3b4252);
+  --surface-active: light-dark(#d8dee9, #434c5e);
+  --border: light-dark(#d1d8e4, #3b4252);
+  --border-strong: light-dark(#b8c2d3, #4c566a);
+
+  --text: light-dark(#2e3440, #eceff4);
+  --text-muted: light-dark(#4c566a, #d8dee9);
+  --text-faint: light-dark(#5a6478, #a7b1c2);
+
+  --primary: light-dark(#2f6c8c, #88c0d0);
+  --primary-hover: light-dark(#255a76, #9fd0dd);
+  --primary-active: light-dark(#1c4a62, #b5dbe5);
+  --primary-soft: light-dark(#d6e6ef, #2f4352);
+  --primary-soft-hover: light-dark(#c7dce8, #36505f);
+  --on-primary: light-dark(#ffffff, #1d2129);
+  --selection: light-dark(#cfe1ea, #34495a);
+
+  --danger: light-dark(#a8404a, #bf616a);
+  --danger-soft: light-dark(#f2dfe1, #43323a);
+  --success: light-dark(#4a7a3a, #a3be8c);
+  --success-soft: light-dark(#e3eddc, #33402f);
+  --warning: light-dark(#8a6420, #ebcb8b);
+
+  --kind-image: light-dark(#8a5784, #b48ead);
+  --kind-video: light-dark(#a4562c, #d08770);
+  --kind-sheet: light-dark(#4a7a3a, #a3be8c);
+  --kind-doc: light-dark(#3b6fa0, #81a1c1);
+  --kind-code: light-dark(#2f7d7a, #8fbcbb);
+  --kind-archive: light-dark(#8a6420, #ebcb8b);
+  --kind-pdf: light-dark(#a8404a, #bf616a);
+  --focus-ring: 0 0 0 3px light-dark(rgb(47 108 140 / 0.35), rgb(136 192 208 / 0.45));
+}

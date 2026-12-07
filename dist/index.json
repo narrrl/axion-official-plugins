@@ -1,0 +1,91 @@
+{
+  "format": 1,
+  "plugins": [
+    {
+      "manifest": {
+        "id": "csv-viewer",
+        "version": "0.1.0",
+        "api": 1,
+        "name": "Table viewer",
+        "description": "Shows CSV and TSV files as a table you can sort and search.",
+        "license": "MIT",
+        "permissions": [],
+        "web": {
+          "entry": "web/index.html",
+          "previewers": [
+            {
+              "mime": [
+                "text/csv",
+                "text/tab-separated-values"
+              ],
+              "extensions": [
+                "csv",
+                "tsv",
+                "tab"
+              ]
+            }
+          ],
+          "themes": []
+        }
+      },
+      "file": "csv-viewer-0.1.0.tar.gz",
+      "sha256": "db1681d62a5ab1def4cef02bfb3f83a0bed3914a610f59cd3643c9595ad1647e",
+      "size": 4595
+    },
+    {
+      "manifest": {
+        "id": "markdown-viewer",
+        "version": "0.1.0",
+        "api": 1,
+        "name": "Markdown viewer",
+        "description": "Shows Markdown files formatted, with headings, lists, tables and code, and their source on request.",
+        "license": "MIT",
+        "permissions": [],
+        "web": {
+          "entry": "web/index.html",
+          "previewers": [
+            {
+              "mime": [
+                "text/markdown",
+                "text/x-markdown"
+              ],
+              "extensions": [
+                "md",
+                "markdown",
+                "mdown",
+                "mkd"
+              ]
+            }
+          ],
+          "themes": []
+        }
+      },
+      "file": "markdown-viewer-0.1.0.tar.gz",
+      "sha256": "e16b62124b7ec326efcd85654ef688693d990aefaf996ddb1c59700785f25872",
+      "size": 6655
+    },
+    {
+      "manifest": {
+        "id": "nord-theme",
+        "version": "0.1.0",
+        "api": 1,
+        "name": "Nord colours",
+        "description": "The arctic Nord palette for Axion, light and dark.",
+        "license": "MIT",
+        "permissions": [],
+        "web": {
+          "previewers": [],
+          "themes": [
+            {
+              "name": "Nord",
+              "css": "web/nord.css"
+            }
+          ]
+        }
+      },
+      "file": "nord-theme-0.1.0.tar.gz",
+      "sha256": "9655ce6637d78f39439bdd15ee90b5b36b2c9f26f0fa40edc542a430713140a2",
+      "size": 878
+    }
+  ]
+}
