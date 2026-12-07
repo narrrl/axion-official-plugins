@@ -1,0 +1,13 @@
+id = "archive-viewer"
+version = "0.1.0"
+api = 1
+name = "Archive viewer"
+description = "Lists what is inside ZIP and tar archives, and shows text files and pictures from them without extracting."
+license = "MIT"
+
+[web]
+entry = "web/index.html"
+
+[[web.previewers]]
+mime = ["application/zip", "application/x-zip-compressed", "application/x-tar", "application/gzip", "application/x-gzip", "application/java-archive", "application/vnd.comicbook+zip"]
+extensions = ["zip", "jar", "war", "apk", "xpi", "cbz", "tar", "tgz", "gz"]

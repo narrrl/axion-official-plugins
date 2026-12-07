@@ -1,0 +1,13 @@
+id = "json-viewer"
+version = "0.1.0"
+api = 1
+name = "JSON viewer"
+description = "Shows JSON and JSON Lines files as a tree you can fold and search."
+license = "MIT"
+
+[web]
+entry = "web/index.html"
+
+[[web.previewers]]
+mime = ["application/json", "application/ld+json", "application/geo+json", "application/x-ndjson", "application/manifest+json"]
+extensions = ["json", "jsonl", "ndjson", "geojson", "webmanifest", "har"]

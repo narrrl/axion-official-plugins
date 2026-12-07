@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSON viewer</title>
+  <link rel="stylesheet" href="plugin.css">
+  <link rel="stylesheet" href="viewer.css">
+  <script src="axion-plugin.js"></script>
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+  <div class="toolbar" hidden>
+    <div class="modes" role="group" aria-label="Show">
+      <button type="button" data-mode="tree" aria-pressed="true">Tree</button>
+      <button type="button" data-mode="text" aria-pressed="false">Text</button>
+    </div>
+    <span id="summary"></span>
+    <span class="spacer"></span>
+    <input type="search" id="find" placeholder="Find keys and values" aria-label="Find keys and values">
+    <button type="button" id="expand">Expand all</button>
+    <button type="button" id="collapse">Collapse all</button>
+  </div>
+  <main id="tree" class="tree"></main>
+  <pre id="text" class="text" hidden></pre>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code editor</title>
+  <link rel="stylesheet" href="plugin.css">
+  <link rel="stylesheet" href="viewer.css">
+  <script src="axion-plugin.js"></script>
+  <script src="highlight.js"></script>
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+  <div class="toolbar" hidden>
+    <select id="language" aria-label="Language"></select>
+    <span id="summary"></span>
+    <span class="spacer"></span>
+    <span id="state" role="status"></span>
+    <button type="button" id="wrap" aria-pressed="false">Wrap lines</button>
+  </div>
+  <div id="scroller">
+    <div class="code" id="code">
+      <pre class="gutter" id="gutter" aria-hidden="true"></pre>
+      <pre class="highlight" id="highlight" aria-hidden="true"><code id="output"></code></pre>
+      <textarea id="editor" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="File contents"></textarea>
+    </div>
+  </div>
+</body>
+</html>

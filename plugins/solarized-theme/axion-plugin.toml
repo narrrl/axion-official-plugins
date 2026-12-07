@@ -1,0 +1,10 @@
+id = "solarized-theme"
+version = "0.1.0"
+api = 1
+name = "Solarized theme"
+description = "Solarized (ethanschoonover.com/solarized), light and dark."
+license = "MIT"
+
+[[web.themes]]
+name = "Solarized"
+css = "web/solarized.css"

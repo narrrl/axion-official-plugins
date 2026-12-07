@@ -1,0 +1,40 @@
+/* Solarized (ethanschoonover.com/solarized), light and dark.
+   Mapped onto Axion's tokens. Themes may only set custom properties:
+   the server refuses anything that loads other files. */
+:root {
+  --bg: light-dark(#eee8d5, #00212b);
+  --surface: light-dark(#fdf6e3, #002b36);
+  --surface-raised: light-dark(#fffbf0, #073642);
+  --surface-sunken: light-dark(#eee8d5, #00212b);
+  --surface-hover: light-dark(#f5efdc, #073642);
+  --surface-active: light-dark(#eee8d5, #0a4252);
+  --border: light-dark(#e4ddc8, #073642);
+  --border-strong: light-dark(#c9c1a9, #2c5660);
+
+  --text: light-dark(#073642, #eee8d5);
+  --text-muted: light-dark(#4d5f66, #a4b0b0);
+  --text-faint: light-dark(#58686e, #93a1a1);
+
+  --primary: light-dark(#1f6fa8, #4ea1df);
+  --primary-hover: light-dark(#1a6094, #68b0e5);
+  --primary-active: light-dark(#15517e, #82beeb);
+  --primary-soft: light-dark(#dbe8ef, #0d3d55);
+  --primary-soft-hover: light-dark(#cbdfea, #124a66);
+  --on-primary: light-dark(#fdf6e3, #002b36);
+  --selection: light-dark(#d6e3e6, #0f4456);
+
+  --danger: light-dark(#c0292a, #ef5b58);
+  --danger-soft: light-dark(#f5dcd2, #3a2a2e);
+  --success: light-dark(#6b7b00, #a3b81f);
+  --success-soft: light-dark(#e7e8c4, #1d3a24);
+  --warning: light-dark(#9a7500, #c9a227);
+
+  --kind-image: light-dark(#b42d6e, #e2589a);
+  --kind-video: light-dark(#b0420f, #de6a37);
+  --kind-sheet: light-dark(#6b7b00, #a3b81f);
+  --kind-doc: light-dark(#1f6fa8, #4ea1df);
+  --kind-code: light-dark(#1f8079, #3cb8ae);
+  --kind-archive: light-dark(#9a7500, #c9a227);
+  --kind-pdf: light-dark(#c0292a, #ef5b58);
+  --focus-ring: 0 0 0 3px light-dark(rgb(31 111 168 / 0.35), rgb(78 161 223 / 0.45));
+}

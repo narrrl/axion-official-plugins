@@ -1,0 +1,13 @@
+id = "epub-reader"
+version = "0.1.0"
+api = 1
+name = "EPUB reader"
+description = "Reads EPUB e-books: chapters, table of contents, pictures and adjustable text size."
+license = "MIT"
+
+[web]
+entry = "web/index.html"
+
+[[web.previewers]]
+mime = ["application/epub+zip"]
+extensions = ["epub"]

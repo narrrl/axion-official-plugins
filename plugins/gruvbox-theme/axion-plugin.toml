@@ -1,0 +1,10 @@
+id = "gruvbox-theme"
+version = "0.1.0"
+api = 1
+name = "Gruvbox theme"
+description = "Gruvbox (github.com/morhetz/gruvbox), light and dark."
+license = "MIT"
+
+[[web.themes]]
+name = "Gruvbox"
+css = "web/gruvbox.css"

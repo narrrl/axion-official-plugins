@@ -1,0 +1,40 @@
+/* Catppuccin (catppuccin.com): Latte in light mode, Mocha in dark mode.
+   Mapped onto Axion's tokens. Themes may only set custom properties:
+   the server refuses anything that loads other files. */
+:root {
+  --bg: light-dark(#e6e9ef, #181825);
+  --surface: light-dark(#eff1f5, #1e1e2e);
+  --surface-raised: light-dark(#ffffff, #313244);
+  --surface-sunken: light-dark(#dce0e8, #11111b);
+  --surface-hover: light-dark(#e6e9ef, #313244);
+  --surface-active: light-dark(#ccd0da, #45475a);
+  --border: light-dark(#ccd0da, #313244);
+  --border-strong: light-dark(#acb0be, #585b70);
+
+  --text: light-dark(#4c4f69, #cdd6f4);
+  --text-muted: light-dark(#5c5f77, #bac2de);
+  --text-faint: light-dark(#6c6f85, #a6adc8);
+
+  --primary: light-dark(#8839ef, #cba6f7);
+  --primary-hover: light-dark(#7529d6, #d7baf9);
+  --primary-active: light-dark(#6420bd, #e2cdfb);
+  --primary-soft: light-dark(#e9dcfc, #3a3150);
+  --primary-soft-hover: light-dark(#dfccfa, #453a5f);
+  --on-primary: light-dark(#ffffff, #1e1e2e);
+  --selection: light-dark(#e3d5fb, #40375a);
+
+  --danger: light-dark(#d20f39, #f38ba8);
+  --danger-soft: light-dark(#f8d9e0, #45303d);
+  --success: light-dark(#40a02b, #a6e3a1);
+  --success-soft: light-dark(#dcefd6, #2f4236);
+  --warning: light-dark(#df8e1d, #f9e2af);
+
+  --kind-image: light-dark(#ea76cb, #f5c2e7);
+  --kind-video: light-dark(#fe640b, #fab387);
+  --kind-sheet: light-dark(#40a02b, #a6e3a1);
+  --kind-doc: light-dark(#1e66f5, #89b4fa);
+  --kind-code: light-dark(#179299, #94e2d5);
+  --kind-archive: light-dark(#df8e1d, #f9e2af);
+  --kind-pdf: light-dark(#d20f39, #f38ba8);
+  --focus-ring: 0 0 0 3px light-dark(rgb(136 57 239 / 0.35), rgb(203 166 247 / 0.45));
+}

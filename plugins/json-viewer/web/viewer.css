@@ -1,0 +1,26 @@
+main, pre.text { margin: 0; padding: 16px 20px 48px; font: 13px/1.65 var(--font-mono); }
+pre.text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.toolbar input[type="search"] { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-md); padding: 3px 8px; min-width: 0; width: 15em; }
+.modes { display: inline-flex; }
+.modes button { border-radius: 0; }
+.modes button:first-child { border-radius: var(--radius-md) 0 0 var(--radius-md); }
+.modes button:last-child { border-radius: 0 var(--radius-md) var(--radius-md) 0; margin-left: -1px; }
+.tree details { padding-left: 1.25em; }
+.tree > details { padding-left: 0; }
+.tree summary { cursor: pointer; list-style: none; margin-left: -1.1em; padding-left: 1.1em; position: relative; border-radius: 4px; }
+.tree summary::-webkit-details-marker { display: none; }
+.tree summary::before { content: "▸"; position: absolute; left: 0.1em; color: var(--text-faint); }
+.tree details[open] > summary::before { content: "▾"; }
+.tree summary:hover { background: var(--surface-hover); }
+.tree summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.tree .leaf { padding-left: 1.25em; }
+.tree > .leaf { padding-left: 0; }
+.key { color: var(--kind-image, var(--primary)); }
+.string { color: var(--success); overflow-wrap: anywhere; }
+.number { color: var(--kind-video, var(--warning)); }
+.boolean, .null { color: var(--primary); font-weight: 600; }
+.count { color: var(--text-faint); font-size: 0.92em; }
+.more { color: var(--text-muted); padding-left: 1.25em; }
+.more button { font: inherit; color: var(--primary); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+.hit { background: var(--primary-soft); color: var(--text); border-radius: 3px; outline: 1px solid var(--primary); }
+.error-line { padding: 16px 20px 0; color: var(--danger); }

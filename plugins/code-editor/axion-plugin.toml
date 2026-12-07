@@ -1,0 +1,14 @@
+id = "code-editor"
+version = "0.1.0"
+api = 1
+name = "Code editor"
+description = "Shows source code and config files with syntax colours; edit them and save a new version."
+license = "MIT"
+
+[web]
+entry = "web/index.html"
+
+[[web.previewers]]
+mime = ["text/plain", "text/x-shellscript", "application/x-sh", "text/html", "text/css", "text/javascript", "application/javascript", "application/xml", "text/xml", "application/toml", "application/yaml", "text/x-python", "text/x-rust"]
+extensions = ["txt", "log", "js", "mjs", "cjs", "jsx", "ts", "tsx", "mts", "cts", "rs", "py", "pyi", "go", "c", "h", "cc", "cpp", "cxx", "hpp", "hh", "java", "kt", "kts", "swift", "cs", "scala", "dart", "groovy", "gradle", "sh", "bash", "zsh", "fish", "ksh", "toml", "ini", "cfg", "conf", "env", "properties", "yaml", "yml", "sql", "css", "scss", "sass", "less", "lua", "rb", "php", "html", "htm", "xml", "vue", "svelte", "xhtml", "plist", "diff", "patch"]
+edits = true

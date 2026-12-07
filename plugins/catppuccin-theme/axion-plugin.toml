@@ -1,0 +1,10 @@
+id = "catppuccin-theme"
+version = "0.1.0"
+api = 1
+name = "Catppuccin theme"
+description = "Catppuccin (catppuccin.com): Latte in light mode, Mocha in dark mode."
+license = "MIT"
+
+[[web.themes]]
+name = "Catppuccin"
+css = "web/catppuccin.css"

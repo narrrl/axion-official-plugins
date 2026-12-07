@@ -1,0 +1,40 @@
+/* Gruvbox (github.com/morhetz/gruvbox), light and dark.
+   Mapped onto Axion's tokens. Themes may only set custom properties:
+   the server refuses anything that loads other files. */
+:root {
+  --bg: light-dark(#f2e5bc, #1d2021);
+  --surface: light-dark(#fbf1c7, #282828);
+  --surface-raised: light-dark(#fdf6d8, #3c3836);
+  --surface-sunken: light-dark(#ebdbb2, #1d2021);
+  --surface-hover: light-dark(#f2e5bc, #32302f);
+  --surface-active: light-dark(#ebdbb2, #3c3836);
+  --border: light-dark(#e0d0a6, #3c3836);
+  --border-strong: light-dark(#bdae93, #665c54);
+
+  --text: light-dark(#3c3836, #ebdbb2);
+  --text-muted: light-dark(#504945, #d5c4a1);
+  --text-faint: light-dark(#665c54, #bdae93);
+
+  --primary: light-dark(#af3a03, #fabd2f);
+  --primary-hover: light-dark(#9a3302, #fbc94f);
+  --primary-active: light-dark(#842c02, #fcd56f);
+  --primary-soft: light-dark(#f6dcb8, #45391c);
+  --primary-soft-hover: light-dark(#f1cfa0, #524320);
+  --on-primary: light-dark(#fbf1c7, #282828);
+  --selection: light-dark(#efd9a8, #4a4128);
+
+  --danger: light-dark(#9d0006, #fb4934);
+  --danger-soft: light-dark(#f5d5c7, #4a2a26);
+  --success: light-dark(#79740e, #b8bb26);
+  --success-soft: light-dark(#e8e3b6, #3a3d1f);
+  --warning: light-dark(#b57614, #fabd2f);
+
+  --kind-image: light-dark(#8f3f71, #d3869b);
+  --kind-video: light-dark(#af3a03, #fe8019);
+  --kind-sheet: light-dark(#79740e, #b8bb26);
+  --kind-doc: light-dark(#076678, #83a598);
+  --kind-code: light-dark(#427b58, #8ec07c);
+  --kind-archive: light-dark(#b57614, #fabd2f);
+  --kind-pdf: light-dark(#9d0006, #fb4934);
+  --focus-ring: 0 0 0 3px light-dark(rgb(175 58 3 / 0.35), rgb(250 189 47 / 0.45));
+}

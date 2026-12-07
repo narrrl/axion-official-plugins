@@ -1,0 +1,6 @@
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; }
+.toolbar select { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-md); padding: 3px 6px; min-width: 0; max-width: 40vw; }
+#scroller { flex: 1; min-height: 0; overflow: auto; }
+#page { display: block; padding: 32px 24px 96px; }
+@media (max-width: 600px) { #progress { display: none; } .toolbar select { max-width: 45vw; } }

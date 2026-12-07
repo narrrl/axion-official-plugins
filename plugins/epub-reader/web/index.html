@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EPUB reader</title>
+  <link rel="stylesheet" href="plugin.css">
+  <link rel="stylesheet" href="reader.css">
+  <script src="axion-plugin.js"></script>
+  <script src="archive.js"></script>
+  <script src="reader.js" defer></script>
+</head>
+<body>
+  <div class="toolbar" hidden>
+    <button type="button" id="previous" aria-label="Previous chapter">‹</button>
+    <select id="contents" aria-label="Contents"></select>
+    <button type="button" id="next" aria-label="Next chapter">›</button>
+    <span class="spacer"></span>
+    <span id="progress"></span>
+    <button type="button" id="smaller" aria-label="Smaller text">A−</button>
+    <button type="button" id="larger" aria-label="Larger text">A+</button>
+    <button type="button" id="styles" aria-pressed="true" title="Use the book's own fonts and layout">Book styles</button>
+  </div>
+  <div id="scroller"><article id="page"></article></div>
+</body>
+</html>

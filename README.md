@@ -15,8 +15,12 @@ Users can turn each plugin off, and pick a theme, in Settings → Plugins.
 | Plugin | What it does |
 |---|---|
 | `markdown-viewer` | Shows `.md` files formatted; edit them beside a live preview and save a new version |
+| `code-editor` | Source code, config and text files with syntax colours; edit and save a new version |
 | `csv-viewer` | Shows `.csv` and `.tsv` files as a table you can sort and filter |
-| `nord-theme` | The Nord colour palette, light and dark |
+| `json-viewer` | JSON and JSON Lines as a tree you can fold and search |
+| `archive-viewer` | Lists ZIP and tar archives and shows text files and pictures inside; pages through `.cbz` comics |
+| `epub-reader` | Reads EPUB e-books with a table of contents and adjustable text size |
+| `nord-theme`, `catppuccin-theme`, `gruvbox-theme`, `solarized-theme` | Colour themes, light and dark |
 
 ## How web plugins work
 
@@ -58,7 +62,8 @@ in the app's own page, so the server refuses any that use `url()`,
 ```
 plugins/<id>/axion-plugin.toml   the manifest (docs/PLUGINS.md in Axion)
 plugins/<id>/web/                the files the app serves
-sdk/                             files shared by every plugin page
+sdk/                             files shared by plugin pages (copied into
+                                 each web/ that has a copy by build.sh)
 scripts/build.sh                 packs everything into dist/ and signs it
 dist/                            the published repository
 ```

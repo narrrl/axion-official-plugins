@@ -3,6 +3,171 @@
   "plugins": [
     {
       "manifest": {
+        "id": "archive-viewer",
+        "version": "0.1.0",
+        "api": 1,
+        "name": "Archive viewer",
+        "description": "Lists what is inside ZIP and tar archives, and shows text files and pictures from them without extracting.",
+        "license": "MIT",
+        "permissions": [],
+        "web": {
+          "entry": "web/index.html",
+          "previewers": [
+            {
+              "mime": [
+                "application/zip",
+                "application/x-zip-compressed",
+                "application/x-tar",
+                "application/gzip",
+                "application/x-gzip",
+                "application/java-archive",
+                "application/vnd.comicbook+zip"
+              ],
+              "extensions": [
+                "zip",
+                "jar",
+                "war",
+                "apk",
+                "xpi",
+                "cbz",
+                "tar",
+                "tgz",
+                "gz"
+              ]
+            }
+          ],
+          "themes": []
+        }
+      },
+      "file": "archive-viewer-0.1.0.tar.gz",
+      "sha256": "b8e7217ce84d1e3e8f64c8548a31dd71b46b937fbfe90b7242805ea133f2df3c",
+      "size": 8829
+    },
+    {
+      "manifest": {
+        "id": "catppuccin-theme",
+        "version": "0.1.0",
+        "api": 1,
+        "name": "Catppuccin theme",
+        "description": "Catppuccin (catppuccin.com): Latte in light mode, Mocha in dark mode.",
+        "license": "MIT",
+        "permissions": [],
+        "web": {
+          "previewers": [],
+          "themes": [
+            {
+              "name": "Catppuccin",
+              "css": "web/catppuccin.css"
+            }
+          ]
+        }
+      },
+      "file": "catppuccin-theme-0.1.0.tar.gz",
+      "sha256": "b4ded70a82cbbe6b74e47b62fe5ec88c9beadf22c7d3c2894f8131e65021b47c",
+      "size": 866
+    },
+    {
+      "manifest": {
+        "id": "code-editor",
+        "version": "0.1.0",
+        "api": 1,
+        "name": "Code editor",
+        "description": "Shows source code and config files with syntax colours; edit them and save a new version.",
+        "license": "MIT",
+        "permissions": [],
+        "web": {
+          "entry": "web/index.html",
+          "previewers": [
+            {
+              "mime": [
+                "text/plain",
+                "text/x-shellscript",
+                "application/x-sh",
+                "text/html",
+                "text/css",
+                "text/javascript",
+                "application/javascript",
+                "application/xml",
+                "text/xml",
+                "application/toml",
+                "application/yaml",
+                "text/x-python",
+                "text/x-rust"
+              ],
+              "extensions": [
+                "txt",
+                "log",
+                "js",
+                "mjs",
+                "cjs",
+                "jsx",
+                "ts",
+                "tsx",
+                "mts",
+                "cts",
+                "rs",
+                "py",
+                "pyi",
+                "go",
+                "c",
+                "h",
+                "cc",
+                "cpp",
+                "cxx",
+                "hpp",
+                "hh",
+                "java",
+                "kt",
+                "kts",
+                "swift",
+                "cs",
+                "scala",
+                "dart",
+                "groovy",
+                "gradle",
+                "sh",
+                "bash",
+                "zsh",
+                "fish",
+                "ksh",
+                "toml",
+                "ini",
+                "cfg",
+                "conf",
+                "env",
+                "properties",
+                "yaml",
+                "yml",
+                "sql",
+                "css",
+                "scss",
+                "sass",
+                "less",
+                "lua",
+                "rb",
+                "php",
+                "html",
+                "htm",
+                "xml",
+                "vue",
+                "svelte",
+                "xhtml",
+                "plist",
+                "diff",
+                "patch"
+              ],
+              "edits": true
+            }
+          ],
+          "themes": []
+        }
+      },
+      "file": "code-editor-0.1.0.tar.gz",
+      "sha256": "d7592e33234be7e07a2458f19200f6a6558520269293a15c54e25cd6288afa6e",
+      "size": 10033
+    },
+    {
+      "manifest": {
         "id": "csv-viewer",
         "version": "0.1.1",
         "api": 1,
@@ -31,6 +196,94 @@
       "file": "csv-viewer-0.1.1.tar.gz",
       "sha256": "fb1c4295e140665e54b1af5e9b6034bf959adec24ca1df1896a9e8574b56bcc9",
       "size": 5254
+    },
+    {
+      "manifest": {
+        "id": "epub-reader",
+        "version": "0.1.0",
+        "api": 1,
+        "name": "EPUB reader",
+        "description": "Reads EPUB e-books: chapters, table of contents, pictures and adjustable text size.",
+        "license": "MIT",
+        "permissions": [],
+        "web": {
+          "entry": "web/index.html",
+          "previewers": [
+            {
+              "mime": [
+                "application/epub+zip"
+              ],
+              "extensions": [
+                "epub"
+              ]
+            }
+          ],
+          "themes": []
+        }
+      },
+      "file": "epub-reader-0.1.0.tar.gz",
+      "sha256": "b6f47e0e02e05c84275a053fd29b0fb95d8626b895a17364f2626f045260bdc8",
+      "size": 8711
+    },
+    {
+      "manifest": {
+        "id": "gruvbox-theme",
+        "version": "0.1.0",
+        "api": 1,
+        "name": "Gruvbox theme",
+        "description": "Gruvbox (github.com/morhetz/gruvbox), light and dark.",
+        "license": "MIT",
+        "permissions": [],
+        "web": {
+          "previewers": [],
+          "themes": [
+            {
+              "name": "Gruvbox",
+              "css": "web/gruvbox.css"
+            }
+          ]
+        }
+      },
+      "file": "gruvbox-theme-0.1.0.tar.gz",
+      "sha256": "bf7aa904e4a3bc973596d9c7948340371d067d2fef6132a805a4bae4d68c088d",
+      "size": 838
+    },
+    {
+      "manifest": {
+        "id": "json-viewer",
+        "version": "0.1.0",
+        "api": 1,
+        "name": "JSON viewer",
+        "description": "Shows JSON and JSON Lines files as a tree you can fold and search.",
+        "license": "MIT",
+        "permissions": [],
+        "web": {
+          "entry": "web/index.html",
+          "previewers": [
+            {
+              "mime": [
+                "application/json",
+                "application/ld+json",
+                "application/geo+json",
+                "application/x-ndjson",
+                "application/manifest+json"
+              ],
+              "extensions": [
+                "json",
+                "jsonl",
+                "ndjson",
+                "geojson",
+                "webmanifest",
+                "har"
+              ]
+            }
+          ],
+          "themes": []
+        }
+      },
+      "file": "json-viewer-0.1.0.tar.gz",
+      "sha256": "eaba8b6d6bab746b10a3bd0c1338797603d8d8122e390d17fa0a508b3e0eb6f5",
+      "size": 5952
     },
     {
       "manifest": {
@@ -87,6 +340,29 @@
       "file": "nord-theme-0.1.0.tar.gz",
       "sha256": "9655ce6637d78f39439bdd15ee90b5b36b2c9f26f0fa40edc542a430713140a2",
       "size": 878
+    },
+    {
+      "manifest": {
+        "id": "solarized-theme",
+        "version": "0.1.0",
+        "api": 1,
+        "name": "Solarized theme",
+        "description": "Solarized (ethanschoonover.com/solarized), light and dark.",
+        "license": "MIT",
+        "permissions": [],
+        "web": {
+          "previewers": [],
+          "themes": [
+            {
+              "name": "Solarized",
+              "css": "web/solarized.css"
+            }
+          ]
+        }
+      },
+      "file": "solarized-theme-0.1.0.tar.gz",
+      "sha256": "da72eba24f70f320cdac0813e4308e996690fc88c1a92ebe7fa792b154d91f08",
+      "size": 842
     }
   ]
 }
