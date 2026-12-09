@@ -1,6 +1,6 @@
 # Official Axion plugins
 
-Plugins for [Axion](https://git.narl.io/nvrl/axion), the self-hosted,
+Plugins for [Axion](https://github.com/narrrl/axion), the self-hosted,
 end-to-end encrypted Drive server. Every Axion server knows this
 repository and its signing key, so operators install from it by ID:
 
@@ -83,7 +83,12 @@ Bump `version` in the manifest for every change you publish.
 `scripts/build.sh` needs `psh` and the repository's secret key (by
 default `~/.config/axion/official-plugins.key`, which never goes into
 git). Commit `dist/` afterwards; servers read it from
-`https://git.narl.io/nvrl/axion-official-plugins/raw/branch/main/dist/`.
+`https://raw.githubusercontent.com/narrrl/axion-official-plugins/main/dist/`.
+Servers that still use the earlier default
+`https://git.narl.io/nvrl/axion-official-plugins/raw/branch/main/dist/`
+keep working: that repository is a read-only mirror of this one, synced
+every 8 hours. The index is signed, so either host serves the same
+trusted catalogue.
 
 Your own repository works the same way: make a key with
 `psh plugin keygen`, sign with `psh plugin sign`, host the folder over
