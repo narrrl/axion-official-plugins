@@ -4,7 +4,7 @@
     {
       "manifest": {
         "id": "archive-viewer",
-        "version": "0.1.0",
+        "version": "0.1.1",
         "api": 1,
         "name": "Archive viewer",
         "description": "Lists what is inside ZIP and tar archives, and shows text files and pictures from them without extracting.",
@@ -39,9 +39,63 @@
           "themes": []
         }
       },
-      "file": "archive-viewer-0.1.0.tar.gz",
-      "sha256": "b8e7217ce84d1e3e8f64c8548a31dd71b46b937fbfe90b7242805ea133f2df3c",
-      "size": 8829
+      "file": "archive-viewer-0.1.1.tar.gz",
+      "sha256": "8d336354056d50cc33c0b2069898205031cf443c555d826b5f50a683b021ef0b",
+      "size": 8988
+    },
+    {
+      "manifest": {
+        "id": "audio-player",
+        "version": "0.1.0",
+        "api": 1,
+        "name": "Music player",
+        "description": "Plays audio files with their title, artist, album and cover art, over a waveform you can click to seek.",
+        "license": "MIT",
+        "permissions": [],
+        "web": {
+          "entry": "web/index.html",
+          "previewers": [
+            {
+              "mime": [
+                "audio/mpeg",
+                "audio/mp3",
+                "audio/flac",
+                "audio/x-flac",
+                "audio/ogg",
+                "audio/opus",
+                "audio/wav",
+                "audio/x-wav",
+                "audio/wave"
+              ],
+              "extensions": [
+                "mp3",
+                "flac",
+                "ogg",
+                "oga",
+                "opus",
+                "wav"
+              ]
+            }
+          ],
+          "themes": [],
+          "options": [
+            {
+              "key": "waveform",
+              "label": "Draw the waveform",
+              "help": "Decoding the whole file takes a moment and some memory on long recordings.",
+              "default": true
+            },
+            {
+              "key": "autoplay",
+              "label": "Start playing when opened",
+              "default": false
+            }
+          ]
+        }
+      },
+      "file": "audio-player-0.1.0.tar.gz",
+      "sha256": "fbe1049f988e4d3c59241ea4fb8398fc00df6ca53c932b37ede1431f98aff415",
+      "size": 8512
     },
     {
       "manifest": {
@@ -69,7 +123,7 @@
     {
       "manifest": {
         "id": "code-editor",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "api": 1,
         "name": "Code editor",
         "description": "Shows source code and config files with syntax colours; edit them and save a new version.",
@@ -159,17 +213,45 @@
               "edits": true
             }
           ],
-          "themes": []
+          "themes": [],
+          "options": [
+            {
+              "key": "wrap",
+              "label": "Wrap long lines",
+              "help": "Start every file wrapped. The toolbar's Wrap button still switches it for one file.",
+              "default": false
+            },
+            {
+              "key": "fontSize",
+              "label": "Text size",
+              "choices": [
+                "Small",
+                "Medium",
+                "Large"
+              ],
+              "default": "Medium"
+            },
+            {
+              "key": "tabWidth",
+              "label": "Tab width",
+              "choices": [
+                "2",
+                "4",
+                "8"
+              ],
+              "default": "4"
+            }
+          ]
         }
       },
-      "file": "code-editor-0.1.0.tar.gz",
-      "sha256": "d7592e33234be7e07a2458f19200f6a6558520269293a15c54e25cd6288afa6e",
-      "size": 10033
+      "file": "code-editor-0.2.0.tar.gz",
+      "sha256": "c46752621a218abc8e3fcec2e1a38adb3c1b9378733915063de6ba35375f27ee",
+      "size": 10538
     },
     {
       "manifest": {
         "id": "csv-viewer",
-        "version": "0.1.1",
+        "version": "0.1.2",
         "api": 1,
         "name": "Table viewer",
         "description": "Shows CSV and TSV files as a table you can sort and search.",
@@ -193,14 +275,14 @@
           "themes": []
         }
       },
-      "file": "csv-viewer-0.1.1.tar.gz",
-      "sha256": "fb1c4295e140665e54b1af5e9b6034bf959adec24ca1df1896a9e8574b56bcc9",
-      "size": 5254
+      "file": "csv-viewer-0.1.2.tar.gz",
+      "sha256": "dc69408ff0cd46a63d68bb90c12c363953b73a34d9f0b6006ddaec34a6b5f159",
+      "size": 5412
     },
     {
       "manifest": {
         "id": "epub-reader",
-        "version": "0.1.0",
+        "version": "0.1.1",
         "api": 1,
         "name": "EPUB reader",
         "description": "Reads EPUB e-books: chapters, table of contents, pictures and adjustable text size.",
@@ -221,9 +303,9 @@
           "themes": []
         }
       },
-      "file": "epub-reader-0.1.0.tar.gz",
-      "sha256": "b6f47e0e02e05c84275a053fd29b0fb95d8626b895a17364f2626f045260bdc8",
-      "size": 8711
+      "file": "epub-reader-0.1.1.tar.gz",
+      "sha256": "02cb042d72d227f4c7acb0bd686616389baa65f9b4f644b8ded07e699310be11",
+      "size": 8866
     },
     {
       "manifest": {
@@ -250,8 +332,56 @@
     },
     {
       "manifest": {
-        "id": "json-viewer",
+        "id": "image-editor",
         "version": "0.1.0",
+        "api": 1,
+        "name": "Image editor",
+        "description": "Rotates, flips and crops pictures, and saves the result as a new version. A JPEG keeps its camera details.",
+        "license": "MIT",
+        "permissions": [],
+        "web": {
+          "entry": "web/index.html",
+          "previewers": [
+            {
+              "mime": [
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+              ],
+              "extensions": [
+                "jpg",
+                "jpeg",
+                "jpe",
+                "png",
+                "webp"
+              ],
+              "edits": true
+            }
+          ],
+          "themes": [],
+          "options": [
+            {
+              "key": "quality",
+              "label": "JPEG and WebP quality",
+              "help": "Higher keeps more detail and makes larger files.",
+              "choices": [
+                "Smaller file",
+                "Balanced",
+                "Best"
+              ],
+              "default": "Balanced"
+            }
+          ]
+        }
+      },
+      "file": "image-editor-0.1.0.tar.gz",
+      "sha256": "4d039d05992742b2f7671a96fe3aaac21ba1d5be53500937c872fa2d1b568bc9",
+      "size": 6757
+    },
+    {
+      "manifest": {
+        "id": "json-viewer",
+        "version": "0.1.1",
         "api": 1,
         "name": "JSON viewer",
         "description": "Shows JSON and JSON Lines files as a tree you can fold and search.",
@@ -281,14 +411,14 @@
           "themes": []
         }
       },
-      "file": "json-viewer-0.1.0.tar.gz",
-      "sha256": "eaba8b6d6bab746b10a3bd0c1338797603d8d8122e390d17fa0a508b3e0eb6f5",
-      "size": 5952
+      "file": "json-viewer-0.1.1.tar.gz",
+      "sha256": "7053424a53036f262bf80febe67a3c7021ab3a43393466c3532c85128b20225e",
+      "size": 6110
     },
     {
       "manifest": {
         "id": "markdown-viewer",
-        "version": "0.2.0",
+        "version": "0.4.0",
         "api": 1,
         "name": "Markdown",
         "description": "Shows Markdown files formatted, with headings, lists, tables and code. Edit them beside a live preview and save a new version.",
@@ -311,12 +441,42 @@
               "edits": true
             }
           ],
-          "themes": []
+          "themes": [],
+          "templates": [
+            {
+              "name": "Markdown note",
+              "file": "web/note.md",
+              "extension": "md"
+            }
+          ],
+          "options": [
+            {
+              "key": "textSize",
+              "label": "Text size",
+              "choices": [
+                "Small",
+                "Medium",
+                "Large"
+              ],
+              "default": "Medium"
+            },
+            {
+              "key": "width",
+              "label": "Line length",
+              "help": "How wide the formatted text runs on a large screen.",
+              "choices": [
+                "Narrow",
+                "Normal",
+                "Wide"
+              ],
+              "default": "Normal"
+            }
+          ]
         }
       },
-      "file": "markdown-viewer-0.2.0.tar.gz",
-      "sha256": "29eede85c7faae6d22dd5687ae503d0e9a0edf9c7eb5ddefc3ca5e7a048a53e6",
-      "size": 8292
+      "file": "markdown-viewer-0.4.0.tar.gz",
+      "sha256": "192803d59b8ff88ec403a616c1d9fd3b208ded22d1ef65646e1b4755ee9929c6",
+      "size": 8890
     },
     {
       "manifest": {
@@ -340,6 +500,100 @@
       "file": "nord-theme-0.1.0.tar.gz",
       "sha256": "9655ce6637d78f39439bdd15ee90b5b36b2c9f26f0fa40edc542a430713140a2",
       "size": 878
+    },
+    {
+      "manifest": {
+        "id": "ntfy-notify",
+        "version": "0.1.0",
+        "api": 1,
+        "name": "ntfy notifications",
+        "description": "Push a notification to an ntfy.sh topic on failed sign-ins, quota warnings, failed backups, new accounts and shares.",
+        "license": "MIT",
+        "permissions": [
+          "events",
+          "kv",
+          "http:ntfy.sh"
+        ],
+        "server": {
+          "wasm": "plugin.wasm"
+        },
+        "config": {
+          "properties": {
+            "events": {
+              "description": "Comma-separated event kinds. Default: user.sign-in-failed, quota.threshold, backup.failed, user.created.",
+              "title": "Events",
+              "type": "string"
+            },
+            "token": {
+              "description": "Optional, for a reserved topic.",
+              "title": "Access token",
+              "type": "string"
+            },
+            "topic": {
+              "description": "The ntfy.sh topic to publish to. Pick one nobody can guess.",
+              "title": "Topic",
+              "type": "string"
+            }
+          },
+          "required": [
+            "topic"
+          ],
+          "type": "object"
+        }
+      },
+      "file": "ntfy-notify-0.1.0.tar.gz",
+      "sha256": "ec03062b492039315d51bcfa16dae94030e9e49cc5a89007d30519ec8cb5b6de",
+      "size": 40020
+    },
+    {
+      "manifest": {
+        "id": "photo-info",
+        "version": "0.1.0",
+        "api": 1,
+        "name": "Photo details",
+        "description": "Shows a photo with its camera details: when it was taken, camera and lens, exposure, size and location. Removes the location from a JPEG and saves it as a new version.",
+        "license": "MIT",
+        "permissions": [],
+        "web": {
+          "entry": "web/index.html",
+          "previewers": [
+            {
+              "mime": [
+                "image/jpeg",
+                "image/webp"
+              ],
+              "extensions": [
+                "jpg",
+                "jpeg",
+                "jpe",
+                "webp"
+              ],
+              "edits": true
+            }
+          ],
+          "themes": [],
+          "options": [
+            {
+              "key": "location",
+              "label": "Show where photos were taken",
+              "help": "Off hides the coordinates and the map link, for example while sharing your screen.",
+              "default": true
+            },
+            {
+              "key": "panel",
+              "label": "Details",
+              "choices": [
+                "Beside the photo",
+                "Hidden until asked"
+              ],
+              "default": "Beside the photo"
+            }
+          ]
+        }
+      },
+      "file": "photo-info-0.1.0.tar.gz",
+      "sha256": "d39cf212eb3d0413dc72f5089b5444001d11a6941af2d708aacafcdcaf3a0cf3",
+      "size": 8895
     },
     {
       "manifest": {
