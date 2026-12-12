@@ -82,7 +82,25 @@
     });
   }
 
+  function setWrap(on) {
+    wrap.setAttribute("aria-pressed", String(on));
+    code.classList.toggle("wrap", on);
+    editor.setAttribute("wrap", on ? "soft" : "off");
+  }
+
+  // Settings → Plugins: the user's defaults. The toolbar button still
+  // switches wrapping for the file on screen.
+  var SIZES = { Small: "12px", Medium: "13px", Large: "15px" };
+  var TABS = { "2": 2, "4": 4, "8": 8 };
+  function applyOptions(options) {
+    if (typeof options.wrap === "boolean") setWrap(options.wrap);
+    code.style.fontSize = SIZES[options.fontSize] || "";
+    code.style.tabSize = TABS[options.tabWidth] || "";
+  }
+  Axion.onOptions(applyOptions);
+
   Axion.onOpen(function (opened) {
+    applyOptions(opened.options);
     var bytes = opened.bytes;
     bom = bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf;
     var text;
@@ -133,10 +151,7 @@
 
   picker.addEventListener("change", function () { language = picker.value; paint(); });
   wrap.addEventListener("click", function () {
-    var on = wrap.getAttribute("aria-pressed") !== "true";
-    wrap.setAttribute("aria-pressed", String(on));
-    code.classList.toggle("wrap", on);
-    editor.setAttribute("wrap", on ? "soft" : "off");
+    setWrap(wrap.getAttribute("aria-pressed") !== "true");
   });
 
   addEventListener("keydown", function (event) {

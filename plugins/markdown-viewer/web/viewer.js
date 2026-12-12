@@ -60,7 +60,17 @@
     });
   }
 
+  // Settings → Plugins: text size and line length of the formatted view.
+  var SIZES = { Small: "13.5px", Medium: "", Large: "17px" };
+  var WIDTHS = { Narrow: "66ch", Normal: "78ch", Wide: "110ch" };
+  function applyOptions(options) {
+    main.style.fontSize = SIZES[options.textSize] || "";
+    document.documentElement.style.setProperty("--measure", WIDTHS[options.width] || "78ch");
+  }
+  Axion.onOptions(applyOptions);
+
   Axion.onOpen(function (opened) {
+    applyOptions(opened.options);
     var bytes = opened.bytes;
     bom = bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf;
     var text = opened.text();

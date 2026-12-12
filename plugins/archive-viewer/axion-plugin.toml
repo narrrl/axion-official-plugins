@@ -1,5 +1,5 @@
 id = "archive-viewer"
-version = "0.1.0"
+version = "0.1.1"
 api = 1
 name = "Archive viewer"
 description = "Lists what is inside ZIP and tar archives, and shows text files and pictures from them without extracting."

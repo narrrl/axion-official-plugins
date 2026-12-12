@@ -2,12 +2,16 @@
 // into a plugin's web/ folder and load it with a classic <script> tag (a
 // sandboxed page has an opaque origin, so module scripts would need CORS).
 //
-//   Axion.onOpen(({ file, bytes, text, theme, editable }) => { ... });
+//   Axion.onOpen(({ file, bytes, text, theme, editable, options }) => { ... });
+//   Axion.onOptions(options => { ... });  // the user changed a setting
 //   Axion.fail("Could not read this file.");
 //
 // `file` is { name, type, size }; `bytes` a Uint8Array; `text()` decodes
 // it as UTF-8. `theme` is { scheme: "light" | "dark", tokens } with the
 // app's CSS custom properties, which `Axion.applyTheme` sets on this page.
+// `options` maps each `[[web.options]]` key in the manifest to the value
+// the user picked in Settings (or its default); an older app sends none,
+// so read them with a fallback.
 //
 // Editing, for a previewer with `edits = true`, when `editable` is true
 // (the user may change the file):
@@ -24,6 +28,7 @@
   var pending = null;
   var saveRequest = null;
   var saving = null;
+  var optionsHandler = null;
 
   function post(message) {
     message.axion = 1;
@@ -47,6 +52,7 @@
       bytes: bytes,
       theme: message.theme,
       editable: message.editable === true,
+      options: message.options || {},
       text: function () { return new TextDecoder("utf-8").decode(bytes); },
     };
     applyTheme(message.theme);
@@ -92,6 +98,8 @@
     if (event.source !== parent || !event.data || event.data.axion !== 1) return;
     if (event.data.type === "open") {
       if (handler) deliver(event.data); else pending = event.data;
+    } else if (event.data.type === "options") {
+      if (optionsHandler) optionsHandler(event.data.options || {});
     } else if (event.data.type === "theme") {
       applyTheme(event.data.theme);
     } else if (event.data.type === "save-request" && saveRequest) {
@@ -113,6 +121,7 @@
     applyTheme: applyTheme,
     changed: function (dirty) { post({ type: "changed", dirty: dirty !== false }); },
     onSaveRequest: function (callback) { saveRequest = callback; },
+    onOptions: function (callback) { optionsHandler = callback; },
     save: save,
   };
 
