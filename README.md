@@ -14,13 +14,23 @@ Users can turn each plugin off, and pick a theme, in Settings → Plugins.
 
 | Plugin | What it does |
 |---|---|
-| `markdown-viewer` | Shows `.md` files formatted; edit them beside a live preview and save a new version |
+| `markdown-viewer` | Shows `.md` files formatted; edit them beside a live preview and save a new version. Adds **New Markdown note** to the New menu |
 | `code-editor` | Source code, config and text files with syntax colours; edit and save a new version |
 | `csv-viewer` | Shows `.csv` and `.tsv` files as a table you can sort and filter |
 | `json-viewer` | JSON and JSON Lines as a tree you can fold and search |
 | `archive-viewer` | Lists ZIP and tar archives and shows text files and pictures inside; pages through `.cbz` comics |
 | `epub-reader` | Reads EPUB e-books with a table of contents and adjustable text size |
 | `nord-theme`, `catppuccin-theme`, `gruvbox-theme`, `solarized-theme` | Colour themes, light and dark |
+| `ntfy-notify` | Runs on the server: pushes failed sign-ins, quota warnings, failed backups and new accounts to an [ntfy.sh](https://ntfy.sh) topic. Set the topic with `psh plugin config ntfy-notify --set topic=…` or the dashboard's Settings |
+
+## How server plugins work
+
+A server plugin is a WebAssembly module the Axion server runs on instance
+events (sign-ins, new accounts, shares, quota warnings, mail, backups),
+never on file names or contents, which the server cannot read. It may
+keep small values and call only the hosts it was granted at install.
+`ntfy-notify` is written in Rust in `server/ntfy-notify/`; the ABI is in
+Axion's `docs/PLUGINS.md`.
 
 ## How web plugins work
 

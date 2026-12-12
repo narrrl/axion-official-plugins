@@ -1,0 +1,17 @@
+id = "ntfy-notify"
+version = "0.1.0"
+api = 1
+name = "ntfy notifications"
+description = "Push a notification to an ntfy.sh topic on failed sign-ins, quota warnings, failed backups, new accounts and shares."
+license = "MIT"
+permissions = ["events", "kv", "http:ntfy.sh"]
+
+[server]
+wasm = "plugin.wasm"
+
+[config]
+type = "object"
+required = ["topic"]
+properties.topic = { type = "string", title = "Topic", description = "The ntfy.sh topic to publish to. Pick one nobody can guess." }
+properties.token = { type = "string", title = "Access token", description = "Optional, for a reserved topic." }
+properties.events = { type = "string", title = "Events", description = "Comma-separated event kinds. Default: user.sign-in-failed, quota.threshold, backup.failed, user.created." }

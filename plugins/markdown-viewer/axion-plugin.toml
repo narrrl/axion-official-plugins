@@ -1,5 +1,5 @@
 id = "markdown-viewer"
-version = "0.2.0"
+version = "0.3.0"
 api = 1
 name = "Markdown"
 description = "Shows Markdown files formatted, with headings, lists, tables and code. Edit them beside a live preview and save a new version."
@@ -12,3 +12,8 @@ entry = "web/index.html"
 mime = ["text/markdown", "text/x-markdown"]
 extensions = ["md", "markdown", "mdown", "mkd"]
 edits = true
+
+[[web.templates]]
+name = "Markdown note"
+file = "web/note.md"
+extension = "md"
