@@ -18,6 +18,7 @@ settings in Settings → Plugins.
 | `markdown-viewer` | Shows `.md` files formatted; edit them beside a live preview and save a new version. Adds **New Markdown note** to the New menu. Settings: text size, line length |
 | `code-editor` | Source code, config and text files with syntax colours; edit and save a new version. Settings: wrapping, text size, tab width |
 | `photo-info` | Shows a JPEG or WebP photo with when it was taken, camera, lens, exposure, size and location, with a map link. **Remove location** saves a copy without the coordinates as a new version. Settings: hide the location, details beside the photo or on request |
+| `image-editor` | Rotates, flips and crops JPEG, PNG and WebP pictures and saves a new version; a JPEG keeps its date, camera and location. Settings: JPEG and WebP quality |
 | `audio-player` | Plays MP3, FLAC, Ogg, Opus and WAV with title, artist, album and cover art from the file's tags, over a waveform you click or drag to seek. Settings: waveform, autoplay |
 | `csv-viewer` | Shows `.csv` and `.tsv` files as a table you can sort and filter |
 | `json-viewer` | JSON and JSON Lines as a tree you can fold and search |
