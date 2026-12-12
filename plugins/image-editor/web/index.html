@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image editor</title>
+  <link rel="stylesheet" href="plugin.css">
+  <link rel="stylesheet" href="viewer.css">
+  <script src="axion-plugin.js"></script>
+  <script src="jpeg.js"></script>
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+  <div class="toolbar" role="toolbar" aria-label="Edit" hidden>
+    <button type="button" id="left">Rotate left</button>
+    <button type="button" id="right">Rotate right</button>
+    <button type="button" id="flip">Flip</button>
+    <button type="button" id="crop" aria-pressed="false">Crop</button>
+    <button type="button" id="apply" hidden>Apply crop</button>
+    <span class="spacer"></span>
+    <span id="state" role="status"></span>
+    <button type="button" id="undo" disabled>Undo</button>
+    <button type="button" id="reset" disabled>Reset</button>
+  </div>
+  <div id="stage">
+    <div id="frame">
+      <canvas id="canvas" role="img" aria-label="Picture"></canvas>
+      <div id="selection" hidden></div>
+    </div>
+  </div>
+</body>
+</html>

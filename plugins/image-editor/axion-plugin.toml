@@ -1,0 +1,21 @@
+id = "image-editor"
+version = "0.1.0"
+api = 1
+name = "Image editor"
+description = "Rotates, flips and crops pictures, and saves the result as a new version. A JPEG keeps its camera details."
+license = "MIT"
+
+[web]
+entry = "web/index.html"
+
+[[web.previewers]]
+mime = ["image/jpeg", "image/png", "image/webp"]
+extensions = ["jpg", "jpeg", "jpe", "png", "webp"]
+edits = true
+
+[[web.options]]
+key = "quality"
+label = "JPEG and WebP quality"
+help = "Higher keeps more detail and makes larger files."
+choices = ["Smaller file", "Balanced", "Best"]
+default = "Balanced"
