@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo details</title>
+  <link rel="stylesheet" href="plugin.css">
+  <link rel="stylesheet" href="viewer.css">
+  <script src="axion-plugin.js"></script>
+  <script src="exif.js"></script>
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+  <div class="toolbar" hidden>
+    <span id="summary"></span>
+    <span class="spacer"></span>
+    <span id="state" role="status"></span>
+    <button type="button" id="toggle" aria-pressed="true" aria-controls="details">Details</button>
+  </div>
+  <div id="layout">
+    <div id="stage"><img id="photo" alt=""></div>
+    <aside id="details" aria-label="Photo details"></aside>
+  </div>
+</body>
+</html>

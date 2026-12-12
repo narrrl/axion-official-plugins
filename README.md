@@ -10,12 +10,15 @@ psh plugin install markdown-viewer
 psh plugin list
 ```
 
-Users can turn each plugin off, and pick a theme, in Settings → Plugins.
+Users can turn each plugin off, pick a theme, and change a plugin's own
+settings in Settings → Plugins.
 
 | Plugin | What it does |
 |---|---|
-| `markdown-viewer` | Shows `.md` files formatted; edit them beside a live preview and save a new version. Adds **New Markdown note** to the New menu |
-| `code-editor` | Source code, config and text files with syntax colours; edit and save a new version |
+| `markdown-viewer` | Shows `.md` files formatted; edit them beside a live preview and save a new version. Adds **New Markdown note** to the New menu. Settings: text size, line length |
+| `code-editor` | Source code, config and text files with syntax colours; edit and save a new version. Settings: wrapping, text size, tab width |
+| `photo-info` | Shows a JPEG or WebP photo with when it was taken, camera, lens, exposure, size and location, with a map link. **Remove location** saves a copy without the coordinates as a new version. Settings: hide the location, details beside the photo or on request |
+| `audio-player` | Plays MP3, FLAC, Ogg, Opus and WAV with title, artist, album and cover art from the file's tags, over a waveform you click or drag to seek. Settings: waveform, autoplay |
 | `csv-viewer` | Shows `.csv` and `.tsv` files as a table you can sort and filter |
 | `json-viewer` | JSON and JSON Lines as a tree you can fold and search |
 | `archive-viewer` | Lists ZIP and tar archives and shows text files and pictures inside; pages through `.cbz` comics |

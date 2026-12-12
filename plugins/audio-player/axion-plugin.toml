@@ -1,0 +1,24 @@
+id = "audio-player"
+version = "0.1.0"
+api = 1
+name = "Music player"
+description = "Plays audio files with their title, artist, album and cover art, over a waveform you can click to seek."
+license = "MIT"
+
+[web]
+entry = "web/index.html"
+
+[[web.previewers]]
+mime = ["audio/mpeg", "audio/mp3", "audio/flac", "audio/x-flac", "audio/ogg", "audio/opus", "audio/wav", "audio/x-wav", "audio/wave"]
+extensions = ["mp3", "flac", "ogg", "oga", "opus", "wav"]
+
+[[web.options]]
+key = "waveform"
+label = "Draw the waveform"
+help = "Decoding the whole file takes a moment and some memory on long recordings."
+default = true
+
+[[web.options]]
+key = "autoplay"
+label = "Start playing when opened"
+default = false

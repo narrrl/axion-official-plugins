@@ -3,7 +3,7 @@ body { display: flex; flex-direction: column; }
 #workspace { flex: 1; min-height: 0; display: flex; }
 #workspace > main { flex: 1; min-width: 0; overflow: auto; }
 main { padding: 24px 32px 64px; overflow-wrap: anywhere; }
-main > * { max-width: 78ch; margin-left: auto; margin-right: auto; }
+main > * { max-width: var(--measure, 78ch); margin-left: auto; margin-right: auto; }
 #editor { flex: 1; min-width: 0; margin: 0; padding: 24px 32px 64px; border: 0; resize: none; outline: none;
   background: var(--surface); color: var(--text); font: 13.5px/1.7 var(--font-mono); tab-size: 4; }
 /* Editing on a wide screen: source and result side by side. */

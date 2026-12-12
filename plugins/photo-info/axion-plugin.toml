@@ -1,0 +1,26 @@
+id = "photo-info"
+version = "0.1.0"
+api = 1
+name = "Photo details"
+description = "Shows a photo with its camera details: when it was taken, camera and lens, exposure, size and location. Removes the location from a JPEG and saves it as a new version."
+license = "MIT"
+
+[web]
+entry = "web/index.html"
+
+[[web.previewers]]
+mime = ["image/jpeg", "image/webp"]
+extensions = ["jpg", "jpeg", "jpe", "webp"]
+edits = true
+
+[[web.options]]
+key = "location"
+label = "Show where photos were taken"
+help = "Off hides the coordinates and the map link, for example while sharing your screen."
+default = true
+
+[[web.options]]
+key = "panel"
+label = "Details"
+choices = ["Beside the photo", "Hidden until asked"]
+default = "Beside the photo"
