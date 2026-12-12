@@ -16,6 +16,13 @@ for plugin in plugins/*/; do
         fi
     done
 done
+# Server halves are Rust crates in server/, built to the plugin's
+# plugin.wasm, which is committed so a plugin folder packs on its own.
+for crate in server/*/; do
+    name=$(basename "$crate")
+    (cd "$crate" && cargo build --release --target wasm32-unknown-unknown)
+    cp "$crate/target/wasm32-unknown-unknown/release/$(echo "$name" | tr - _).wasm" "plugins/$name/plugin.wasm"
+done
 rm -f dist/*.tar.gz dist/index.json dist/index.json.sig
 mkdir -p dist
 for plugin in plugins/*/; do
